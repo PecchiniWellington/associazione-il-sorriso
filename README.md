@@ -54,7 +54,9 @@ Tutto il testo sta in `src/data/`: non serve toccare i componenti.
 | Gallery e regali       | `galleries.ts`    |
 
 Gli eventi si dividono da soli in «prossimi» e «passati» in base alla data
-del momento in cui si fa la build: dopo un evento basta ricostruire il sito.
+(in Italia) del momento in cui si fa la build. Il deploy su Aruba riparte
+ogni notte poco dopo mezzanotte, quindi il giorno dopo la fine di un evento
+il sito si aggiorna da solo; se non è cambiato niente non carica nulla.
 Per un evento di più giorni metti anche `endsOn` (l'ultimo giorno): fino ad
 allora resta tra i prossimi. In `when` va una riga per giorno, e `gallery`
 (facoltativa) aggiunge le foto, per esempio dei lavori in vendita.

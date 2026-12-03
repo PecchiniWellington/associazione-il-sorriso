@@ -123,8 +123,17 @@ function lastDay(event: SiteEvent) {
   return event.endsOn ?? event.startsOn;
 }
 
+/**
+ * La data in Italia, qualunque sia il fuso del server che fa la build: in UTC
+ * a mezzanotte italiana è ancora il giorno prima. Lo svedese scrive le date
+ * proprio come AAAA-MM-GG.
+ */
+function isoDateInItaly(date: Date) {
+  return date.toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+}
+
 export function sortedEvents(today = new Date()) {
-  const isoToday = today.toISOString().slice(0, 10);
+  const isoToday = isoDateInItaly(today);
   const byDateDesc = [...events].sort((a, b) =>
     b.startsOn.localeCompare(a.startsOn)
   );

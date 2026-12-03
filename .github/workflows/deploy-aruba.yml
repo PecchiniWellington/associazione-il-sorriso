@@ -1,8 +1,12 @@
 # Pubblica il sito su www.associazioneilsorriso.it (hosting Aruba) via FTP.
 #
-# Parte a ogni push su `main`, o a mano da Actions -> Deploy Aruba -> Run
-# workflow. Carica solo i file cambiati: lo stato dell'ultimo deploy sta in
-# `.ftp-deploy-sync-state.json` sul server.
+# Parte a ogni push su `main`, ogni notte, o a mano da Actions -> Deploy
+# Aruba -> Run workflow. Carica solo i file cambiati: lo stato dell'ultimo
+# deploy sta in `.ftp-deploy-sync-state.json` sul server.
+#
+# Il giro notturno serve agli eventi: «prossimi» e «passati» si calcolano alla
+# build, quindi il giorno dopo la fine di un evento la home lo toglie da sola.
+# Se nulla è cambiato la build è identica e non si carica niente.
 #
 # Secrets da impostare nel repository (Settings -> Secrets and variables):
 #   FTP_SERVER     ftplnx02.aruba.it (il nome del certificato TLS di Aruba:
@@ -16,6 +20,10 @@ name: Deploy Aruba
 on:
   push:
     branches: [main]
+  schedule:
+    # 23:05 UTC: dopo mezzanotte in Italia sia con l'ora solare (00:05) sia
+    # con quella legale (01:05).
+    - cron: "5 23 * * *"
   workflow_dispatch:
 
 concurrency:
