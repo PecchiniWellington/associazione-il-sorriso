@@ -1,0 +1,41 @@
+@use "../../styles/mixins" as *;
+
+.details {
+  display: grid;
+  gap: 14px;
+
+  > div {
+    display: grid;
+    gap: 4px;
+  }
+
+  dt {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.days {
+  display: grid;
+  gap: 6px;
+
+  li {
+    display: grid;
+
+    @include up(sm) {
+      grid-template-columns: 11em 1fr;
+      column-gap: 16px;
+    }
+  }
+}
+
+.day {
+  font-weight: 700;
+}

@@ -78,25 +78,19 @@
   font-size: 0.85rem;
 }
 
-.details {
+.gallery {
   display: grid;
-  gap: 10px;
+  gap: 16px;
+  padding: 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px);
 
-  div {
-    display: grid;
-    gap: 2px;
+  @include up(md) {
+    grid-column: 1 / -1;
+    padding-top: clamp(24px, 4vw, 48px);
+    border-top: 1px solid var(--line);
   }
+}
 
-  dt {
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  dd {
-    margin: 0;
-    font-weight: 600;
-  }
+.galleryTitle {
+  font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem);
+  line-height: 1;
 }

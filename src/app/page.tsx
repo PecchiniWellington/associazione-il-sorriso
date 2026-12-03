@@ -1,3 +1,4 @@
+import { FeaturedEvent } from "@/components/home/FeaturedEvent";
 import { Hero } from "@/components/home/Hero";
 import { Intro } from "@/components/home/Intro";
 import { ProjectsRail } from "@/components/home/ProjectsRail";
@@ -19,6 +20,7 @@ export default function HomePage() {
     <>
       <Hero />
       <Marquee items={slogans} tone="yellow" />
+      <FeaturedEvent />
       <Intro />
       <ProjectsRail />
       <WaysToHelp />

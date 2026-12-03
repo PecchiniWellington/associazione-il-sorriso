@@ -55,6 +55,13 @@ Tutto il testo sta in `src/data/`: non serve toccare i componenti.
 
 Gli eventi si dividono da soli in «prossimi» e «passati» in base alla data
 del momento in cui si fa la build: dopo un evento basta ricostruire il sito.
+Per un evento di più giorni metti anche `endsOn` (l'ultimo giorno): fino ad
+allora resta tra i prossimi. In `when` va una riga per giorno, e `gallery`
+(facoltativa) aggiunge le foto, per esempio dei lavori in vendita.
+
+Il primo dei prossimi eventi compare anche in home, nella sezione «In
+evidenza» sotto l'hero, con le prime 6 foto della sua galleria. Senza eventi
+in arrivo la sezione sparisce.
 
 ### Aggiungere foto
 

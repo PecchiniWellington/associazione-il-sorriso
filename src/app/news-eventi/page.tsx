@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { EventDetails } from "@/components/events/EventDetails";
+import { PhotoGallery } from "@/components/gallery/PhotoGallery";
 import { SupportBanner } from "@/components/support/SupportBanner";
 import { Icon } from "@/components/ui/Icon";
 import { PageHero } from "@/components/ui/PageHero";
@@ -28,18 +30,25 @@ function EventCard({ event }: { event: SiteEvent }) {
       <div className={styles.body}>
         <p className={styles.year}>{eventYear(event)}</p>
         <h3 className="display-m">{event.title}</h3>
-        <dl className={styles.details}>
-          <div>
-            <dt>Quando</dt>
-            <dd>{event.when}</dd>
-          </div>
-          <div>
-            <dt>Dove</dt>
-            <dd>{event.where}</dd>
-          </div>
-        </dl>
+        <EventDetails event={event} />
         <p className="muted">{event.text}</p>
       </div>
+      {event.gallery && (
+        <div className={styles.gallery}>
+          <h4 className={`hand ${styles.galleryTitle}`}>
+            {event.gallery.title}
+          </h4>
+          <PhotoGallery
+            sets={[
+              {
+                id: event.startsOn,
+                label: event.gallery.title,
+                photos: event.gallery.photos,
+              },
+            ]}
+          />
+        </div>
+      )}
     </article>
   );
 }
